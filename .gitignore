@@ -1,0 +1,40 @@
+# --- Large source/derived data (obtain UCSF-PDGM from TCIA; regenerate features) ---
+*.csv.gz
+radiomics_outputs/
+alps_inputs/
+*.nii
+*.nii.gz
+
+# --- Vendored third-party pipeline code (not part of this repo) ---
+Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance/
+
+# --- Environments / build artifacts ---
+venv/
+pubenv/
+extract_venv/
+*.egg-info/
+build/
+dist/
+__pycache__/
+*.pyc
+
+# --- OS / editor ---
+.DS_Store
+.ipynb_checkpoints/
+
+# --- Superseded / runner artifacts ---
+run_ucsf_alps_174.sh
+*.lock
+.extraction.lock/
+
+# --- In-place originals & helpers (canonical copies live under code/; not tracked at root) ---
+/*.py
+/*.mjs
+/*.sh
+!build_pyradiomics.sh
+gbarisano_alps/
+vendor/
+node_modules/
+package.json
+package-lock.json
+node_modules
