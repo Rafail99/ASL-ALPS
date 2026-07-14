@@ -68,7 +68,10 @@ print(f"    expected ~2.05-2.06  -> {'PASS' if 2.00<=row['hr']<=2.10 else 'CHECK
 
 # ----- (B) single-patient pyradiomics extraction -----
 import SimpleITK as sitk
-spec=importlib.util.spec_from_file_location("vp",REPO/"pipeline_extract_catalogue__1.py")
+# Prefer the vendored extraction module (code/vendor/); fall back to an external clone under PROJ.
+_VENDORED=Path(__file__).resolve().parents[1]/"vendor"/"pipeline_extract_catalogue__1.py"
+_MODULE=_VENDORED if _VENDORED.is_file() else REPO/"pipeline_extract_catalogue__1.py"
+spec=importlib.util.spec_from_file_location("vp",_MODULE)
 vp=importlib.util.module_from_spec(spec); spec.loader.exec_module(vp); vp.UCSF_MODALITIES={"ASL":"asl"}
 sid=next((s for s in c["sample_id"] if (DRIVE/f"{s}_nifti"/f"{s}_tumor_segmentation.nii.gz").exists()
           and (DRIVE/f"{s}_nifti"/f"{s}_ASL.nii.gz").exists()), None)

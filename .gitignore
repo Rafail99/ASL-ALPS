@@ -34,6 +34,10 @@ run_ucsf_alps_174.sh
 !build_pyradiomics.sh
 gbarisano_alps/
 vendor/
+# but DO track the bundled BSD-3 extraction module under code/vendor/
+!code/vendor/
+!code/vendor/**
+code/vendor/__pycache__/
 node_modules/
 package.json
 package-lock.json

@@ -79,7 +79,10 @@ def normalize_ucsf_id(value: object) -> str | None:
 
 
 def load_vamvouras_pipeline():
-    module_path = REPO_CODE / "pipeline_extract_catalogue__1.py"
+    # Prefer the vendored copy (code/vendor/) so the repo is self-contained; fall back to an
+    # external clone of the upstream repo under UCSF_PROJECT_ROOT only if the vendored file is gone.
+    vendored = Path(__file__).resolve().parents[1] / "vendor" / "pipeline_extract_catalogue__1.py"
+    module_path = vendored if vendored.is_file() else REPO_CODE / "pipeline_extract_catalogue__1.py"
     spec = importlib.util.spec_from_file_location("vamvouras_pipeline", module_path)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Could not load {module_path}")

@@ -52,34 +52,24 @@ export UCSF_PDGM_METADATA=/data/UCSF-PDGM-metadata_v5.csv
   the source imaging via `code/pipeline/` (radiomics extraction, FSL/gbarisano DTI-ALPS, table
   assembly). DTI-ALPS uses a **single FSL-based (gbarisano/FSL) pipeline** throughout (eddy, tensor
   fit, FLIRT registration).
-- Radiomics extraction additionally depends on the external **Vamvouras** extraction module and, for
-  DTI-ALPS, the external **gbarisano/alps** + **FSL** tools — neither redistributed here.
+- Radiomics extraction uses the **Vamvouras** extraction module, now **bundled** at
+  `code/vendor/pipeline_extract_catalogue__1.py` (BSD-3; see below). DTI-ALPS additionally requires
+  the external **gbarisano/alps** + **FSL** tools — not redistributed here.
 
-### External Vamvouras extraction module (required for feature extraction)
+### Vamvouras extraction module (bundled — no external clone needed)
 `code/pipeline/run_ucsf_drive_radiomics.py` and `code/reviewer_response/sanity_check.py` (part B)
-import the upstream extraction module `pipeline_extract_catalogue__1.py`. It is **not** included in
-this repository; it lives in the companion repo:
+import the Vamvouras extraction module `pipeline_extract_catalogue__1.py`. It is now **vendored into
+this repository** at `code/vendor/pipeline_extract_catalogue__1.py`, so feature extraction runs
+without any external checkout. It is redistributed unmodified (except a provenance header) under its
+**BSD 3-Clause** license — see `code/vendor/LICENSE` and `code/vendor/README.md`.
 
-<https://github.com/georgeDV2002/Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance>
+- Upstream: <https://github.com/georgeDV2002/Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance>
+  (`code/pipeline_extract_catalogue__1.py`, pinned commit `f7b8966`).
+- Fallback: if the vendored file is removed, both scripts fall back to an external clone at
+  `$UCSF_PROJECT_ROOT/Explainable-Radiomics-...-Surveillance/code/`.
 
-Clone it under `UCSF_PROJECT_ROOT` (the default clone folder name already matches the expected path):
-
-```bash
-cd "$UCSF_PROJECT_ROOT"
-git clone https://github.com/georgeDV2002/Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance.git
-```
-
-The scripts then find it at:
-
-```
-$UCSF_PROJECT_ROOT/Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance/code/
-    ├── pipeline_extract_catalogue__1.py   # extraction module (imported dynamically)
-    └── radiomics_params.yaml              # legacy copy; this repo now ships its own at config/
-```
-
-Obtain that repository separately and place it at the path above (or set `UCSF_PROJECT_ROOT`
-accordingly). The extraction config used at runtime is now this repo's `config/radiomics_params.yaml`
-(the external copy is only a fallback if the shipped one is missing).
+The extraction config used at runtime is this repo's `config/radiomics_params.yaml` (the upstream
+copy is only a fallback if the shipped one is missing).
 
 ## Known not-recoverable gaps (report honestly; do not infer)
 These could not be recovered from the codebase and must be sourced externally or stated as gaps:
