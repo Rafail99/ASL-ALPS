@@ -15,9 +15,14 @@ Key pinned versions (full list in `requirements.txt`): numpy **1.26.4** (pinned 
 statsmodels 0.14.6, nibabel 5.4.2, SimpleITK 2.5.4, matplotlib 3.11.0, **PyRadiomics 3.1.0**
 (built via `build_pyradiomics.sh`).
 
-This environment was validated end-to-end: it reproduces the primary N=110 in-sample 365-day Cox
-HR = **2.05 (1.44–2.92)** and a single-patient ASL feature (`asl__original_glszm_ZoneEntropy` =
-7.713206) exactly against the cached feature table.
+This environment was validated end-to-end with a smoke test (`code/reviewer_response/sanity_check.py`):
+it fits an N=110 **in-sample, non-volume-adjusted** 365-day Cox HR ≈ **2.05** for the ASL heterogeneity
+score and re-extracts a single-patient ASL feature (`asl__original_glszm_ZoneEntropy` = 7.713206)
+exactly against the cached feature table. This ~2.05 value is only a numerical check that the
+Cox/stat and extraction stack runs — it is **not** the manuscript's primary result. The primary
+finding is the volume-adjusted, leakage-free **out-of-fold 365-day HR = 2.14 (95% CI 1.23–3.71,
+p = 0.008)** reported in the main text (see Tables S3/S6/S7 for the in-sample / out-of-fold /
+volume-adjusted breakdown).
 
 ## Configuration (environment variables — no hard-coded paths)
 All scripts resolve data locations from environment variables with sensible defaults (see
@@ -50,6 +55,21 @@ export UCSF_PDGM_METADATA=/data/UCSF-PDGM-metadata_v5.csv
 - Radiomics extraction additionally depends on the external **Vamvouras** extraction module and, for
   DTI-ALPS, the external **gbarisano/alps** + **FSL** tools — neither redistributed here.
 
+### External Vamvouras extraction module (required for feature extraction)
+`code/pipeline/run_ucsf_drive_radiomics.py` and `code/reviewer_response/sanity_check.py` (part B)
+import the upstream extraction module `pipeline_extract_catalogue__1.py`. It is **not** included in
+this repository. The scripts expect the companion repo checked out **next to your data root** at:
+
+```
+$UCSF_PROJECT_ROOT/Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance/code/
+    ├── pipeline_extract_catalogue__1.py   # extraction module (imported dynamically)
+    └── radiomics_params.yaml              # legacy copy; this repo now ships its own at config/
+```
+
+Obtain that repository separately and place it at the path above (or set `UCSF_PROJECT_ROOT`
+accordingly). The extraction config used at runtime is now this repo's `config/radiomics_params.yaml`
+(the external copy is only a fallback if the shipped one is missing).
+
 ## Known not-recoverable gaps (report honestly; do not infer)
 These could not be recovered from the codebase and must be sourced externally or stated as gaps:
 
@@ -76,9 +96,21 @@ additionally z-scored within the tumor mask; N4 bias correction is skipped for A
 features per case (1,209 non-shape + 14 shape).
 
 ## Final tables/figures → producing scripts
-Final result tables (`results/tables/`) and figures (`results/figures/`) were produced by
-`code/reviewer_response/` (e.g., `s4_*`/`s4_unified_fdr.py` → Table S4; `s5_ph.py` → Table S5;
-`s3_ci.py`/`s_finalize.py` → Table S3; `s10_rerun.py` → Table S10; `figS1_km.py`, `make_figure1_v3.py`,
-`make_timevarying_fig.py` (in pipeline/), `figS2_legend.py` → figures). These scripts were run in the
-consolidated environment above; they contain absolute paths to the source study tables and require
-path adjustment to re-run.
+Final result tables and figures were produced by `code/reviewer_response/` and `code/pipeline/`:
+
+| Output | Script |
+|---|---|
+| Table S3 (overall-survival Cox) | `reviewer_response/s3_ci.py`, `reviewer_response/s_finalize.py` |
+| Table S4 (12-mo classification, unified FDR) | `reviewer_response/s4_unified_fdr.py`, `s4_n100.py`, `s4_svm_brier.py` |
+| Table S5 (proportional-hazards / non-linearity) | `reviewer_response/s5_ph.py` |
+| Tables S8/S9 (baseline chars; per-fold feature freq) | `reviewer_response/s8_s9.py` |
+| Table S10 (ALPS ML contribution) | `reviewer_response/s10_rerun.py` |
+| Table S11 (PFI uncertainty / 95% CI) | `reviewer_response/s11_pfi_uncertainty.py` |
+| Figure 1 (CONSORT flow) | `reviewer_response/make_figure1_v3.py` |
+| Figures 3 & 4 (time-varying HR; etc.) | `pipeline/make_final_figures_3_4.py` |
+| Figure S1 (Kaplan–Meier phenotypes) | `reviewer_response/figS1_km.py` |
+| Figure S2 (ASL-only RF permutation importance) | `reviewer_response/figS2_legend.py`, `pipeline/compute_asl_pfi_explainability.py` |
+
+These scripts were run in the consolidated environment above. They resolve their input study-table
+locations from `UCSF_PROJECT_ROOT` (see `code/config.py`) — **no absolute paths are hard-coded**;
+point that variable at the tree holding `radiomics_outputs/` and they run without editing.

@@ -1,5 +1,9 @@
-"""End-to-end sanity check in the consolidated pubenv:
-(A) reproduce N=110 in-sample 365-day Cox HR for the ASL heterogeneity score (expected ~2.05-2.06);
+"""End-to-end environment SMOKE TEST in the consolidated pubenv (not a reproduction of the
+headline result):
+(A) fit an N=110 in-sample 365-day Cox HR for the ASL heterogeneity score (expected ~2.05-2.06).
+    NOTE: this model is NOT volume-adjusted and is fit in-sample; it is only a numerical check that
+    the Cox/stat stack runs, and is DISTINCT from the manuscript's primary finding
+    (volume-adjusted, leakage-free out-of-fold 365-day HR 2.14, 95% CI 1.23-3.71).
 (B) re-extract one patient's ASL glszm ZoneEntropy and match the cached study-CSV value.
 Exercises pandas/numpy/scipy (Cox) and SimpleITK/nibabel/pyradiomics (extraction) in ONE env."""
 import os
@@ -11,7 +15,9 @@ from scipy import optimize, stats
 PROJ = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 FSL=PROJ/"radiomics_outputs/study_tables/fsl_alps_sensitivity/ucsf_full_study_radiomics_clinical_fsl_alps.csv.gz"
 REPO=PROJ/"Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance"/"code"
-PARAMS=REPO/"radiomics_params.yaml"
+# Prefer this repo's own extraction config; fall back to the external Vamvouras repo's copy.
+_SHIPPED_PARAMS=Path(__file__).resolve().parents[2]/"config"/"radiomics_params.yaml"
+PARAMS=_SHIPPED_PARAMS if _SHIPPED_PARAMS.is_file() else REPO/"radiomics_params.yaml"
 DRIVE = Path(os.environ.get("UCSF_PDGM_ROOT", "UCSF-PDGM-v5"))
 TIME="clinical_OS"; EV="clinical_1-dead 0-alive"
 FIXED10=["asl__original_glszm_ZoneEntropy","asl__log-sigma-1-0-mm-3D_glszm_ZoneEntropy",

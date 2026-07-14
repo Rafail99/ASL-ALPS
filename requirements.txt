@@ -7,8 +7,10 @@
 # NOTE: PyRadiomics 3.1.0 is NOT pip-installable on Python 3.12 (no wheel; PyPI sdist ships
 #       without C headers; vendored versioneer uses the removed configparser.SafeConfigParser).
 #       numpy is pinned <2 for PyRadiomics 3.1.0 C-extension compatibility.
-# Verified: reproduces N=110 in-sample 365-day Cox HR 2.05 (1.44-2.92) and
-#           asl__original_glszm_ZoneEntropy=7.713206 (single-patient extraction).
+# Verified via smoke test (code/reviewer_response/sanity_check.py): fits an N=110 in-sample,
+# non-volume-adjusted 365-day Cox HR ~2.05 and re-extracts asl__original_glszm_ZoneEntropy=7.713206
+# (single-patient). This ~2.05 is only an environment check, NOT the manuscript's primary result
+# (volume-adjusted out-of-fold 365-day HR 2.14, 95% CI 1.23-3.71). See REPRODUCIBILITY.md.
 #
 Cython==0.29.37
 PyWavelets==1.9.0

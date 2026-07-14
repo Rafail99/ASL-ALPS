@@ -39,7 +39,10 @@ REPO_CODE = (
 DEFAULT_DATA_ROOT = Path(os.environ.get("UCSF_PDGM_ROOT", "UCSF-PDGM-v5"))
 DEFAULT_CLINICAL_FILE = Path(os.environ.get("UCSF_PDGM_METADATA", "UCSF-PDGM-metadata_v5.csv"))
 DEFAULT_OUTDIR = WORKSPACE / "radiomics_outputs" / "ucsf_drive_v5_complete"
-DEFAULT_PARAMS = REPO_CODE / "radiomics_params.yaml"
+# Prefer this repo's own extraction config; fall back to the external Vamvouras
+# repo's copy only if the shipped one is absent. Override with --params.
+_SHIPPED_PARAMS = Path(__file__).resolve().parents[2] / "config" / "radiomics_params.yaml"
+DEFAULT_PARAMS = _SHIPPED_PARAMS if _SHIPPED_PARAMS.is_file() else REPO_CODE / "radiomics_params.yaml"
 
 UCSF_MODALITIES = {
     "ADC": "adc",
