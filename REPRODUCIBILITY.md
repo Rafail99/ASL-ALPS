@@ -58,7 +58,18 @@ export UCSF_PDGM_METADATA=/data/UCSF-PDGM-metadata_v5.csv
 ### External Vamvouras extraction module (required for feature extraction)
 `code/pipeline/run_ucsf_drive_radiomics.py` and `code/reviewer_response/sanity_check.py` (part B)
 import the upstream extraction module `pipeline_extract_catalogue__1.py`. It is **not** included in
-this repository. The scripts expect the companion repo checked out **next to your data root** at:
+this repository; it lives in the companion repo:
+
+<https://github.com/georgeDV2002/Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance>
+
+Clone it under `UCSF_PROJECT_ROOT` (the default clone folder name already matches the expected path):
+
+```bash
+cd "$UCSF_PROJECT_ROOT"
+git clone https://github.com/georgeDV2002/Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance.git
+```
+
+The scripts then find it at:
 
 ```
 $UCSF_PROJECT_ROOT/Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance/code/
