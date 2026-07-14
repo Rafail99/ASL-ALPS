@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import argparse
 import json
 from pathlib import Path
@@ -15,7 +16,7 @@ from make_ucsf_alps_study_tables import (
 )
 
 
-WORKDIR = Path(__file__).resolve().parent
+WORKDIR = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 DEFAULT_ALPS_CSV = WORKDIR / "radiomics_outputs" / "ucsf_alps_fsl" / "gbarisano_fsl_alps_features.csv"
 ALPS_COHORT_CSV = WORKDIR / "radiomics_outputs" / "ucsf_alps" / "ucsf_alps_final_cohort.csv"
 DEFAULT_OUTDIR = WORKDIR / "radiomics_outputs" / "study_tables" / "fsl_alps_sensitivity"

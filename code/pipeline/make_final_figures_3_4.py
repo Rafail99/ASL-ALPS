@@ -16,7 +16,7 @@ import pandas as pd
 from scipy import stats
 
 
-WORKDIR = Path(__file__).resolve().parent
+WORKDIR = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 OUTDIR = WORKDIR / "radiomics_outputs" / "study_tables" / "manuscript_ready" / "final_figures"
 CONTRA_PATIENTS = (
     WORKDIR

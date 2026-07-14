@@ -1,9 +1,11 @@
 """Finalize S4 (combined, calibrated SVM Brier + footnote), S3 (overall-survival Cox, 4 rows),
 S8 (EOR 'By definition' + footnote). Persist all to reviewer_response/."""
+from pathlib import Path
+import os
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from scipy import optimize, stats
-PROJ="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics"
+PROJ = os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))
 DST=f"{PROJ}/radiomics_outputs/study_tables/reviewer_response"
 FSL=f"{PROJ}/radiomics_outputs/study_tables/fsl_alps_sensitivity/ucsf_full_study_radiomics_clinical_fsl_alps.csv.gz"
 TIME="clinical_OS"; EV="clinical_1-dead 0-alive"

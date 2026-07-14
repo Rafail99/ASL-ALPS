@@ -2,16 +2,17 @@
 (A) reproduce N=110 in-sample 365-day Cox HR for the ASL heterogeneity score (expected ~2.05-2.06);
 (B) re-extract one patient's ASL glszm ZoneEntropy and match the cached study-CSV value.
 Exercises pandas/numpy/scipy (Cox) and SimpleITK/nibabel/pyradiomics (extraction) in ONE env."""
+import os
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, importlib.util
 from pathlib import Path
 from scipy import optimize, stats
 
-PROJ=Path("/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics")
+PROJ = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 FSL=PROJ/"radiomics_outputs/study_tables/fsl_alps_sensitivity/ucsf_full_study_radiomics_clinical_fsl_alps.csv.gz"
 REPO=PROJ/"Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance"/"code"
 PARAMS=REPO/"radiomics_params.yaml"
-DRIVE=Path("/Users/rafaelchristodoulou/Library/CloudStorage/GoogleDrive-rafaelchristodoulou1999@gmail.com/My Drive/USCF Database/PKG_UCSF_PDGM_Version_5/UCSF-PDGM-v5")
+DRIVE = Path(os.environ.get("UCSF_PDGM_ROOT", "UCSF-PDGM-v5"))
 TIME="clinical_OS"; EV="clinical_1-dead 0-alive"
 FIXED10=["asl__original_glszm_ZoneEntropy","asl__log-sigma-1-0-mm-3D_glszm_ZoneEntropy",
  "asl__log-sigma-2-0-mm-3D_glszm_ZoneEntropy","asl__log-sigma-3-0-mm-3D_glszm_ZoneEntropy",

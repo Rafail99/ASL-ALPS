@@ -2,13 +2,15 @@
 Per-feature mean AUC-decrease with SD/SE and 95% CI computed across the 5x5 CV fold-repeats
 (the folds in which the feature was selected), from the saved fold-level PFI data. Also re-renders
 Figure S2 with 95% CI error bars."""
+from pathlib import Path
+import os
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from scipy import stats
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
-PROJ="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics"
+PROJ = os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))
 PFI=f"{PROJ}/radiomics_outputs/study_tables/manuscript_ready/pfi_explainability"
 DST=f"{PROJ}/radiomics_outputs/study_tables/reviewer_response"
 fold=pd.read_csv(f"{PFI}/asl_pfi_fold_level.csv")

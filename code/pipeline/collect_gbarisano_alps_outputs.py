@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import re
@@ -8,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 
-WORKDIR = Path(__file__).resolve().parent
+WORKDIR = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 DEFAULT_RUNS_DIR = WORKDIR / "radiomics_outputs" / "ucsf_alps" / "gbarisano_alps_runs"
 DEFAULT_OUTDIR = WORKDIR / "radiomics_outputs" / "ucsf_alps_fsl"
 

@@ -14,7 +14,7 @@ from scipy import optimize, stats
 from sklearn.model_selection import StratifiedKFold
 
 
-WORKDIR = Path(__file__).resolve().parent
+WORKDIR = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 DATA_PATH = WORKDIR / "radiomics_outputs" / "study_tables" / "ucsf_full_study_radiomics_clinical_alps.csv.gz"
 DATA_PATH = Path(os.environ.get("UCSF_STUDY_DATA_PATH", str(DATA_PATH)))
 OUTDIR = Path(

@@ -1,13 +1,15 @@
 """TABLE S4 — Brier scores for linear_svm & rbf_svm via Platt (sigmoid) calibration, leakage-free
 (CalibratedClassifierCV fit on train folds only), both cohorts, 4 blocks. Also recompute calibrated
 AUC/PR to confirm vs the decision-score versions."""
+from pathlib import Path
+import os
 import warnings; warnings.filterwarnings("ignore")
 import sys, numpy as np, pandas as pd
 from collections import defaultdict
 from sklearn.model_selection import StratifiedKFold
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
-PROJ="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics"
+PROJ = os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0,PROJ)
 import run_ucsf_asl_alps_six_classifier_experiments as M
 from run_ucsf_asl_alps_survival_experiments import CLINICAL_COLS, ID_COL

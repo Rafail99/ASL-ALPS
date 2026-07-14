@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import json
 import re
 from pathlib import Path
@@ -7,13 +8,10 @@ from pathlib import Path
 import pandas as pd
 
 
-WORKDIR = Path(__file__).resolve().parent
+WORKDIR = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 OUTPUT_DIR = WORKDIR / "radiomics_outputs" / "study_tables"
 
-METADATA_CSV = Path(
-    "/Users/rafaelchristodoulou/Library/CloudStorage/GoogleDrive-rafaelchristodoulou1999@gmail.com/"
-    "My Drive/USCF Database/UCSF-PDGM-metadata_v5.csv"
-)
+METADATA_CSV = Path(os.environ.get("UCSF_PDGM_METADATA", "UCSF-PDGM-metadata_v5.csv"))
 ALPS_CSV = WORKDIR / "radiomics_outputs" / "ucsf_alps_python_full" / "alps_features.csv"
 ALPS_ERRORS_JSONL = WORKDIR / "radiomics_outputs" / "ucsf_alps_python_full" / "alps_errors.jsonl"
 ALPS_COHORT_CSV = WORKDIR / "radiomics_outputs" / "ucsf_alps" / "ucsf_alps_final_cohort.csv"

@@ -1,11 +1,13 @@
 """TABLE S5 — Schoenfeld PH (per covariate + global) and non-linearity LRT on FINAL N=110 (FSL)."""
+from pathlib import Path
+import os
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from lifelines import CoxPHFitter
 from lifelines.statistics import proportional_hazard_test
 from scipy import stats
 
-PROJ="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics"
+PROJ = os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))
 FSL=f"{PROJ}/radiomics_outputs/study_tables/fsl_alps_sensitivity/ucsf_full_study_radiomics_clinical_fsl_alps.csv.gz"
 TIME="clinical_OS"; EV="clinical_1-dead 0-alive"
 FIXED10=["asl__original_glszm_ZoneEntropy","asl__log-sigma-1-0-mm-3D_glszm_ZoneEntropy",
@@ -92,6 +94,6 @@ rows.append({"test":"Non-linearity LRT (chi2, p)","covariate":"Age at MRI",
 rows.append({"test":"Non-linearity LRT (chi2, p)","covariate":"ASL heterogeneity score",
              "primary_model_overall":f"chi2={nl['score'][0]:.3f}, p={nl['score'][1]:.3f}",
              "model_365day_window":"","interaction_model_overall":"","interaction_model_365day":""})
-DST="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics/radiomics_outputs/study_tables/reviewer_response"
+DST=str(PROJ)+"/radiomics_outputs/study_tables/reviewer_response"
 pd.DataFrame(rows).to_csv(f"{DST}/table_S5_PH_nonlinearity_N110.csv",index=False)
 print("saved table_S5_PH_nonlinearity_N110.csv")

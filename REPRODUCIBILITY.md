@@ -19,18 +19,36 @@ This environment was validated end-to-end: it reproduces the primary N=110 in-sa
 HR = **2.05 (1.44–2.92)** and a single-patient ASL feature (`asl__original_glszm_ZoneEntropy` =
 7.713206) exactly against the cached feature table.
 
+## Configuration (environment variables — no hard-coded paths)
+All scripts resolve data locations from environment variables with sensible defaults (see
+`code/config.py`). Nothing is hard-coded to a personal machine.
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `UCSF_PROJECT_ROOT` | root holding `radiomics_outputs/` (assembled study tables + outputs) | repository root |
+| `UCSF_PDGM_ROOT` | UCSF-PDGM v5 imaging root (`UCSF-PDGM-v5/` of `*_nifti/` dirs) | `UCSF-PDGM-v5` |
+| `UCSF_PDGM_METADATA` | path to `UCSF-PDGM-metadata_v5.csv` | `UCSF-PDGM-metadata_v5.csv` |
+| `UCSF_STUDY_DATA_PATH` | optional: direct path to the assembled study CSV | under `UCSF_PROJECT_ROOT` |
+
+Because `UCSF_PROJECT_ROOT` defaults to the repository root, placing (or symlinking) the
+`radiomics_outputs/` tree at the repo root lets the table-level reanalysis run with no configuration;
+only the raw-imaging steps additionally need `UCSF_PDGM_ROOT`/`UCSF_PDGM_METADATA`. Example:
+```bash
+export UCSF_PROJECT_ROOT=/data/asl_alps
+export UCSF_PDGM_ROOT=/data/UCSF-PDGM-v5
+export UCSF_PDGM_METADATA=/data/UCSF-PDGM-metadata_v5.csv
+```
+
 ## Data provenance
 - Source: **UCSF-PDGM v5** (The Cancer Imaging Archive; de-identified, publicly available under its
   data-use terms). Not redistributed in this repository.
 - ASL/DTI/segmentations and the assembled radiomics+clinical feature table
   (`ucsf_full_study_radiomics_clinical_alps.csv.gz` and its FSL-ALPS variant) are regenerated from
   the source imaging via `code/pipeline/` (radiomics extraction, FSL/gbarisano DTI-ALPS, table
-  assembly).
-- **Machine-specific paths:** several `code/pipeline/` scripts contain absolute paths to a local
-  Google-Drive mount of UCSF-PDGM (e.g. `DATA_ROOT`, `DATA_PATH`). Adjust these to your environment.
-  This is a code+results archive, not a one-click pipeline.
-- DTI-ALPS is computed with a **single FSL-based (gbarisano/FSL) pipeline** throughout (eddy, tensor
+  assembly). DTI-ALPS uses a **single FSL-based (gbarisano/FSL) pipeline** throughout (eddy, tensor
   fit, FLIRT registration).
+- Radiomics extraction additionally depends on the external **Vamvouras** extraction module and, for
+  DTI-ALPS, the external **gbarisano/alps** + **FSL** tools — neither redistributed here.
 
 ## Known not-recoverable gaps (report honestly; do not infer)
 These could not be recovered from the codebase and must be sourced externally or stated as gaps:

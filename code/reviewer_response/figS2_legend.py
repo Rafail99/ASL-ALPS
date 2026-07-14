@@ -1,11 +1,13 @@
 """Re-render Figure S2 (ASL-only RF permutation importance) from the saved summary CSV,
 adding a legend for the existing feature-class color scheme. No re-computation."""
+from pathlib import Path
+import os
 import warnings; warnings.filterwarnings("ignore")
 import pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
-PROJ="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics"
+PROJ = os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))
 SRC=f"{PROJ}/radiomics_outputs/study_tables/manuscript_ready/pfi_explainability/asl_pfi_summary.csv"
 OUT=f"{PROJ}/radiomics_outputs/study_tables/reviewer_response/FigureS2_ASL_permutation_importance_RF_N259"
 GLSZM="#B23A48"; GLRLM="#3478A8"; OTHER="#2E8B57"

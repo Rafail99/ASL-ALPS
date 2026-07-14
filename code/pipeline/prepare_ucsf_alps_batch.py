@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import csv
 import re
 from pathlib import Path
@@ -10,17 +11,9 @@ from pathlib import Path
 import pandas as pd
 
 
-WORKSPACE = Path(__file__).resolve().parent
-DATA_ROOT = Path(
-    "/Users/rafaelchristodoulou/Library/CloudStorage/"
-    "GoogleDrive-rafaelchristodoulou1999@gmail.com/My Drive/USCF Database/"
-    "PKG_UCSF_PDGM_Version_5/UCSF-PDGM-v5"
-)
-CLINICAL = Path(
-    "/Users/rafaelchristodoulou/Library/CloudStorage/"
-    "GoogleDrive-rafaelchristodoulou1999@gmail.com/My Drive/USCF Database/"
-    "UCSF-PDGM-metadata_v5.csv"
-)
+WORKSPACE = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
+DATA_ROOT = Path(os.environ.get("UCSF_PDGM_ROOT", "UCSF-PDGM-v5"))
+CLINICAL = Path(os.environ.get("UCSF_PDGM_METADATA", "UCSF-PDGM-metadata_v5.csv"))
 ALPS_MANIFEST = WORKSPACE / "radiomics_outputs" / "ucsf_alps" / "tumor_aware_alps_manifest.csv"
 BVAL = WORKSPACE / "alps_inputs" / "UCSF-PDGM_DTI.bval"
 ALPS_SCRIPT = WORKSPACE / "gbarisano_alps" / "alps.sh"

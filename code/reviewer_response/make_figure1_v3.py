@@ -3,7 +3,7 @@
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-OUT="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics/radiomics_outputs/study_tables/reviewer_response/Figure1_cohort_flow.png"
+OUT=str(PROJ)+"/radiomics_outputs/study_tables/reviewer_response/Figure1_cohort_flow.png"
 PY="#2E5A88"; PYf="#EAF1F8"; NEU="#333333"; NEUf="#F2F2F2"; EXC="#8A8A8A"
 fig,ax=plt.subplots(figsize=(13.6,10.8)); ax.set_xlim(0,100); ax.set_ylim(0,100); ax.axis("off")
 def box(x,y,w,h,text,ec,fc,fs=10.5,bold=True):

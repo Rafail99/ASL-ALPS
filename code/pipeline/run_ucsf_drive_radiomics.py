@@ -12,6 +12,7 @@ This script is intentionally conservative for the study run:
 
 from __future__ import annotations
 
+import os
 import argparse
 import csv
 import importlib.util
@@ -29,22 +30,14 @@ import SimpleITK as sitk
 from tqdm import tqdm
 
 
-WORKSPACE = Path(__file__).resolve().parent
+WORKSPACE = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 REPO_CODE = (
     WORKSPACE
     / "Explainable-Radiomics-with-Probability-Calibration-for-Postoperative-Glioblastoma-Surveillance"
     / "code"
 )
-DEFAULT_DATA_ROOT = Path(
-    "/Users/rafaelchristodoulou/Library/CloudStorage/"
-    "GoogleDrive-rafaelchristodoulou1999@gmail.com/My Drive/USCF Database/"
-    "PKG_UCSF_PDGM_Version_5/UCSF-PDGM-v5"
-)
-DEFAULT_CLINICAL_FILE = Path(
-    "/Users/rafaelchristodoulou/Library/CloudStorage/"
-    "GoogleDrive-rafaelchristodoulou1999@gmail.com/My Drive/USCF Database/"
-    "UCSF-PDGM-metadata_v5.csv"
-)
+DEFAULT_DATA_ROOT = Path(os.environ.get("UCSF_PDGM_ROOT", "UCSF-PDGM-v5"))
+DEFAULT_CLINICAL_FILE = Path(os.environ.get("UCSF_PDGM_METADATA", "UCSF-PDGM-metadata_v5.csv"))
 DEFAULT_OUTDIR = WORKSPACE / "radiomics_outputs" / "ucsf_drive_v5_complete"
 DEFAULT_PARAMS = REPO_CODE / "radiomics_params.yaml"
 

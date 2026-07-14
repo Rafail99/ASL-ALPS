@@ -1,13 +1,15 @@
 """Per-fold selection frequency for the heterogeneity-score features on N=110 (FSL).
 Score family = 26 GLSZM ZoneEntropy / GrayLevelNonUniformity features; the score selects top-10 by
 univariate training-Cox |z|. Fixed in-sample set = ASL_HETEROGENEITY_FEATURES (10). Self-contained."""
+from pathlib import Path
+import os
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from collections import Counter
 from scipy import optimize, stats
 from sklearn.model_selection import StratifiedKFold
 
-PROJ="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics"
+PROJ = os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))
 FSL=f"{PROJ}/radiomics_outputs/study_tables/fsl_alps_sensitivity/ucsf_full_study_radiomics_clinical_fsl_alps.csv.gz"
 TIME="clinical_OS"; EV="clinical_1-dead 0-alive"
 FIXED10=["asl__original_glszm_ZoneEntropy","asl__log-sigma-1-0-mm-3D_glszm_ZoneEntropy",

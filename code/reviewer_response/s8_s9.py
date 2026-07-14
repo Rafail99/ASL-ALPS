@@ -1,9 +1,11 @@
 """TABLE S8 baseline included-vs-excluded (all available vars) + TABLE S9 feature-freq dump."""
+from pathlib import Path
+import os
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from scipy import stats
 
-PROJ="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics"
+PROJ = os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))
 DATA=f"{PROJ}/radiomics_outputs/study_tables/ucsf_full_study_radiomics_clinical_alps.csv.gz"
 TIME="clinical_OS"; EV="clinical_1-dead 0-alive"
 

@@ -1,12 +1,14 @@
 """Figure S1 — four-group phenotype Kaplan-Meier on the FINAL N=104 strict-contralateral cohort
 (GTR/STR, FSL ALPS). KM curves + at-risk table + censor ticks + legend w/ medians + raw log-rank p."""
+from pathlib import Path
+import os
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from lifelines import KaplanMeierFitter
 from lifelines.statistics import multivariate_logrank_test
-PROJ="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics"
+PROJ = os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))
 CONTRA=f"{PROJ}/radiomics_outputs/study_tables/fsl_alps_contralateral/contralateral_alps_patient_scores.csv"
 OUT=f"{PROJ}/radiomics_outputs/study_tables/reviewer_response/FigureS1_KM_fourgroup_phenotype_N104"
 TIME="clinical_OS"; EV="clinical_1-dead 0-alive"

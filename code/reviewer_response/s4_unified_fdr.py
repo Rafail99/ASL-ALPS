@@ -1,7 +1,7 @@
 """Unified BH-FDR across all 48 Table-S4b comparisons (24 N=259 + 24 N=100)."""
 import pandas as pd, numpy as np
 from scipy.stats import false_discovery_control
-DST="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics/radiomics_outputs/study_tables/reviewer_response"
+DST=str(PROJ)+"/radiomics_outputs/study_tables/reviewer_response"
 
 n259=pd.read_csv(f"{DST}/table_2A_primary_N259_block_deltas_fdr.csv")   # cohort,classifier,comparison,dAUC,ci,p,q_bh
 n100=pd.read_csv(f"{DST}/table_S4_N100_block_deltas_fdr.csv")           # cohort,classifier,comparison,dAUC,ci,p,q_bh_combined48

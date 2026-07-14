@@ -1,10 +1,12 @@
 """TABLE S10 (ALPS contribution in ML models) — re-run on FINAL N=100 FSL classifier cohort.
 Replicates analyze_alps_classifier_diagnostics.py but sources the FSL study file."""
+from pathlib import Path
+import os
 import warnings; warnings.filterwarnings("ignore")
 import sys, numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold
-PROJ="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics"
+PROJ = os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0,PROJ)
 from run_ucsf_asl_alps_six_classifier_experiments import (HORIZON_DAYS,N_REPEATS,N_SPLITS,build_matrix,classifier_factory,classifier_score,make_fixed_time_endpoint)
 from run_ucsf_asl_alps_survival_experiments import CLINICAL_COLS, ID_COL

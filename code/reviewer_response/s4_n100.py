@@ -1,10 +1,12 @@
 """TABLE S4 (N=100 half) — full classifier metrics + deltas, regenerated (scratchpad CSVs were wiped).
 Reuses run_classifier_experiment; patient-level bootstrap for AUC/PR/Brier CIs + paired deltas;
 BH-FDR across all 48 comparisons (24 saved N=259 raw-p + 24 new N=100 raw-p)."""
+from pathlib import Path
+import os
 import warnings; warnings.filterwarnings("ignore")
 import sys, numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
-PROJ="/Users/rafaelchristodoulou/NoCloud_Codex/Projects/Glioma_Radiomics_Databases.nosync/2026-05-04/i-want-to-extract-uscf-radiomics"
+PROJ = os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0,PROJ)
 import run_ucsf_asl_alps_six_classifier_experiments as M
 FSL=f"{PROJ}/radiomics_outputs/study_tables/fsl_alps_sensitivity/ucsf_full_study_radiomics_clinical_fsl_alps.csv.gz"

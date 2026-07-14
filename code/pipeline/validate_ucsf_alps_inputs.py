@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import csv
 from pathlib import Path
 
@@ -10,12 +11,8 @@ import numpy as np
 import pandas as pd
 
 
-WORKSPACE = Path(__file__).resolve().parent
-DATA_ROOT = Path(
-    "/Users/rafaelchristodoulou/Library/CloudStorage/"
-    "GoogleDrive-rafaelchristodoulou1999@gmail.com/My Drive/USCF Database/"
-    "PKG_UCSF_PDGM_Version_5/UCSF-PDGM-v5"
-)
+WORKSPACE = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
+DATA_ROOT = Path(os.environ.get("UCSF_PDGM_ROOT", "UCSF-PDGM-v5"))
 MANIFEST = (
     WORKSPACE
     / "radiomics_outputs"

@@ -21,7 +21,7 @@ from test_high_asl_low_alps_hypothesis import (
 )
 
 
-WORKDIR = Path(__file__).resolve().parent
+WORKDIR = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 DATA_PATH = Path(
     os.environ.get(
         "UCSF_FSL_STUDY_DATA_PATH",

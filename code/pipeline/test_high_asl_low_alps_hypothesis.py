@@ -10,7 +10,7 @@ import pandas as pd
 from scipy import optimize, stats
 
 
-WORKDIR = Path(__file__).resolve().parent
+WORKDIR = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 DATA_PATH = Path(
     os.environ.get(
         "UCSF_STUDY_DATA_PATH",

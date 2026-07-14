@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 
-WORKDIR = Path(__file__).resolve().parent
+WORKDIR = Path(os.environ.get("UCSF_PROJECT_ROOT", str(Path(__file__).resolve().parents[2])))
 COMMANDS_TXT = WORKDIR / "radiomics_outputs" / "ucsf_alps" / "alps_commands.txt"
 DEFAULT_OUTDIR = WORKDIR / "radiomics_outputs" / "ucsf_alps_fsl"
 DEFAULT_FSLDIR = Path.home() / "fsl"
