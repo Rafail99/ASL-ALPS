@@ -1,5 +1,10 @@
 """Finalize S4 (combined, calibrated SVM Brier + footnote), S3 (overall-survival Cox, 4 rows),
-S8 (EOR 'By definition' + footnote). Persist all to reviewer_response/."""
+S8 (EOR 'By definition' + footnote). Persist all to reviewer_response/.
+
+!! The TABLE S3 section below is NOT LEAKAGE-FREE: the heterogeneity score uses the globally
+!! hard-coded FIXED10 set with FULL-COHORT z-scoring, and no tumour-volume covariate. The S4/S8
+!! sections are unaffected. For the manuscript's claimed leakage-free out-of-fold score and the
+!! primary volume-adjusted Cox models, use oof_leakage_free_survival.py in this directory."""
 from pathlib import Path
 import os
 import warnings; warnings.filterwarnings("ignore")

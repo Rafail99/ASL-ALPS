@@ -1,4 +1,9 @@
-"""TABLE S5 — Schoenfeld PH (per covariate + global) and non-linearity LRT on FINAL N=110 (FSL)."""
+"""TABLE S5 — Schoenfeld PH (per covariate + global) and non-linearity LRT on FINAL N=110 (FSL).
+
+!! NOT LEAKAGE-FREE — the `score` tested here uses the globally hard-coded FIXED10 set with
+!! FULL-COHORT z-scoring, and the model is not volume-adjusted. The corrected Schoenfeld PH tests,
+!! run on the genuinely leakage-free out-of-fold score with volume adjustment, are produced by
+!! oof_leakage_free_survival.py (output: oof_corrected_schoenfeld_ph.csv)."""
 from pathlib import Path
 import os
 import warnings; warnings.filterwarnings("ignore")

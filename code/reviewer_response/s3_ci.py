@@ -1,5 +1,12 @@
 """TABLE S3 — exact HR (95% CI) for low-ALPS score and heterogeneity x low-ALPS interaction,
-N=110 overall-survival model (and 365-day, for correct labeling)."""
+N=110 overall-survival model (and 365-day, for correct labeling).
+
+!! NOT LEAKAGE-FREE — the heterogeneity score below is built from a globally hard-coded 10-feature
+!! set (FIXED10) that was chosen on the full cohort, and each feature is z-scored using FULL-COHORT
+!! means/SDs. Held-out information therefore enters the score. This script is retained only because
+!! the low-ALPS and interaction terms it reports are unaffected in substance.
+!! For the manuscript's claimed leakage-free out-of-fold heterogeneity score and the primary
+!! volume-adjusted survival models, use oof_leakage_free_survival.py in this directory."""
 from pathlib import Path
 import os
 import warnings; warnings.filterwarnings("ignore")
