@@ -33,6 +33,24 @@ is a monotone linear transform that uses no outcome data and therefore introduce
 Selection is endpoint-matched: the overall-survival analysis selects on the OS endpoint and the
 365-day analysis selects on the 365-day admin-censored endpoint, each within training folds only.
 
+SCOPE OF THE GUARANTEE (read this before quoting the method)
+============================================================
+Steps 1-3 above are leakage-free *conditional on the 26-feature candidate family*. That family
+(all asl__ glszm ZoneEntropy / GrayLevelNonUniformity features) is a PRE-SPECIFIED restriction of
+the 1223 ASL features, and its provenance is outcome-informed: those two glszm families were
+emphasised by earlier classifier/explainability analyses on overlapping patients. The family is
+therefore NOT itself re-selected inside the folds, and this procedure is not fully nested.
+Describe it as "leakage-free selection within a pre-specified 26-feature glszm family", not as
+"no held-out information anywhere". A fully nested sensitivity analysis that screens all 1223 ASL
+features inside each training fold is provided by nested_full_screen_sensitivity.py.
+
+Two further honest caveats:
+  * Fold assignment (StratifiedKFold) stratifies on every patient's event indicator, including
+    held-out ones. This is standard practice and its effect is negligible, but it is the one place
+    a held-out outcome touches the procedure.
+  * The reported HR/CI/p are an IN-SAMPLE Cox fit of an out-of-fold score. The score is honest;
+    the hazard ratio is an association estimate, not a held-out validation statistic.
+
 OUTPUTS (written to radiomics_outputs/study_tables/reviewer_response/)
   oof_corrected_primary_cox.csv        Fix 1 - OS & 365-day, in-sample vs OOF vs volume-adjusted
   oof_corrected_schoenfeld_ph.csv      Fix 2 - Schoenfeld PH per covariate, full & 365-day window
@@ -260,7 +278,9 @@ print("\n" + "=" * 78)
 print("FIX 2 - Schoenfeld PH + time-varying HR on the CORRECTED out-of-fold score")
 print("=" * 78)
 ph_rows = []
-for label, sc, dur, evt in [("full follow-up", oof_365, t, e),
+# Endpoint-matched: full-follow-up models use the OS-selected score; the 365-day window model uses
+# the 365-day-selected score. (Both scores are leakage-free within their own endpoint.)
+for label, sc, dur, evt in [("full follow-up", oof_os, t, e),
                             ("365-day window", oof_365, t365, e365)]:
     d = covars_vol.assign(score=z(sc), T=np.asarray(dur, float), E=np.asarray(evt, int))
     cph = CoxPHFitter(penalizer=0.05).fit(d, "T", "E")
@@ -303,7 +323,7 @@ def episode_split(score):
     return pd.DataFrame(rows)
 
 
-dsplit = episode_split(oof_365)
+dsplit = episode_split(oof_os)   # full follow-up -> OS-selected score (endpoint-matched)
 ctv = CoxTimeVaryingFitter().fit(dsplit, id_col="id", event_col="event",
                                  start_col="start", stop_col="stop")
 for k, (lab, (a, b)) in zip(["score_w0", "score_w1", "score_w2"],
