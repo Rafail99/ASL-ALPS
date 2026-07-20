@@ -1,7 +1,6 @@
 # ASL radiomic heterogeneity & DTI-ALPS in IDH-wildtype glioblastoma (UCSF-PDGM)
 
-Code accompanying the manuscript revision. Re-analysis of ASL perfusion radiomic heterogeneity and
-DTI-ALPS in IDH-wildtype WHO grade-4 glioblastoma, using the public **UCSF-PDGM v5** dataset.
+
 
 ## Primary finding
 - Higher ASL perfusion heterogeneity is associated with **early (365-day) mortality**, independent of tumor volume and clinical covariates.
@@ -15,7 +14,7 @@ DTI-ALPS in IDH-wildtype WHO grade-4 glioblastoma, using the public **UCSF-PDGM 
 - 322 → **259** known 12-month status (ASL classifier) → **100** ALPS-valid classifier.
 - 322 → **110** ALPS-valid survival subset (secondary DTI-ALPS only) → **104** strict-contralateral.
 
-## Key scripts (`code/reviewer_response/`)
+## Key scripts 
 - `oof_n322_full_asl_cohort.py` — **primary** N=322 survival analysis (pre-specified family + fully nested screen, PH, time-varying HRs).
 - `oof_n322_supplementary.py` — Table S6, non-linearity LRT, Table S8 baselines.
 - `oof_table_S7_corrected.py` — Table S7 resolution/normalization sensitivity.
