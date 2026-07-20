@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """
-Fully leakage-free, out-of-fold ASL heterogeneity score + primary survival analysis (N=110, FSL).
+Fully leakage-free, out-of-fold ASL heterogeneity score — ALPS-valid subset (N=110, FSL).
+
+SCOPE (read first)
+==================
+This script runs the leakage-free out-of-fold pipeline on the N=110 ALPS-valid survival subset.
+It is a SECONDARY / SENSITIVITY analysis. The manuscript's PRIMARY survival analysis is
+`oof_n322_full_asl_cohort.py`, which runs the same pipeline on the full N=322 GTR/STR cohort (the
+ASL question does not require a valid DTI-ALPS measurement) and gives the reported volume-adjusted
+365-day HR = 1.39 (95% CI 1.07-1.81). The N=110 estimate here (HR ≈ 2.14) is larger because the
+smaller sample inflates the effect; it is retained only as the ALPS-subgroup comparison.
 
 WHY THIS FILE EXISTS
 ====================

@@ -20,9 +20,14 @@ it fits an N=110 **in-sample, non-volume-adjusted** 365-day Cox HR ≈ **2.05** 
 score and re-extracts a single-patient ASL feature (`asl__original_glszm_ZoneEntropy` = 7.713206)
 exactly against the cached feature table. This ~2.05 value is only a numerical check that the
 Cox/stat and extraction stack runs — it is **not** the manuscript's primary result. The primary
-finding is the volume-adjusted, leakage-free **out-of-fold 365-day HR = 2.14 (95% CI 1.23–3.71,
-p = 0.008)** reported in the main text (see Tables S3/S6/S7 for the in-sample / out-of-fold /
-volume-adjusted breakdown).
+finding is the volume-adjusted, leakage-free **out-of-fold 365-day HR = 1.39 (95% CI 1.07–1.81,
+p = 0.015; N=322)**, reproduced by `code/reviewer_response/oof_n322_full_asl_cohort.py` and reported
+in the main text (see Tables S3/S6/S7/S11 for the overall-survival, volume-robust, sensitivity, and
+candidate-pool breakdowns). The N=322 analysis is deterministic — re-running the script yields
+bit-identical output — and the fully nested 1,209-feature screen gives HR 1.33 (95% CI 1.05–1.69),
+confirming the result does not depend on the pre-specified feature family. The earlier
+N=110-restricted estimate (HR ≈ 2.14) is retained only in the ALPS-subgroup sensitivity script
+`oof_leakage_free_survival.py`.
 
 ## Configuration (environment variables — no hard-coded paths)
 All scripts resolve data locations from environment variables with sensible defaults (see
