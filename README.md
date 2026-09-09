@@ -19,6 +19,8 @@
 - `oof_n322_supplementary.py` — Table S6, non-linearity LRT, Table S8 baselines.
 - `oof_table_S7_corrected.py` — Table S7 resolution/normalization sensitivity.
 - `figures_n322.py` — Figures 2–3.
+- `r2_volume_independence.py` — volume-independence analysis (flexible/spline volume models, within-stratum stability, score–volume orthogonalization, negative-control calibration, IPCW).
+- `r2_verify_patch.py` — verification of the above (ALPS-subset ρ, penalizer/conditioning check on the raw-volume spline, bootstrap IPCW CI).
 - `oof_leakage_free_survival.py` — N=110 ALPS-subgroup sensitivity (superseded as primary).
 
 ## Data & reproduction
